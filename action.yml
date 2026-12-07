@@ -1,0 +1,24 @@
+name: "ParsLint - Persian Orthography Linter"
+description: "AST-aware Persian linter for Markdown docs, JSON i18n files, and code comments"
+inputs:
+  path:
+    description: "Target path to lint"
+    required: false
+    default: "."
+  mode:
+    description: "check or fix"
+    required: false
+    default: "check"
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - name: Install parslint
+      shell: bash
+      run: pip install ${{ github.action_path }}
+    - name: Run parslint
+      shell: bash
+      run: parslint ${{ inputs.mode }} ${{ inputs.path }} --format github

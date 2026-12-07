@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parslint"
+version = "0.1.0"
+description = "AST-aware Persian orthography linter and auto-fixer for Markdown, JSON i18n, and source code"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Kalameh"}]
+requires-python = ">=3.9"
+keywords = ["persian", "farsi", "linter", "virastar", "markdown", "i18n", "zwnj"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Persian",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+parslint = "parslint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
